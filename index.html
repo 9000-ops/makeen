@@ -1609,7 +1609,7 @@
             <div style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 2rem; margin-top: 2rem;">
                 <p style="color: rgba(255,255,255,0.9); margin-bottom: 1rem;">📅 احجز موعدك الآن</p>
                 <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">للمتابعة، تواصل معنا مباشرة عبر الواتساب:</p>
-                <a href="https://wa.me/971501234567" target="_blank" class="btn btn-primary" style="margin-top: 1rem;">
+                <a href="https://wa.me/213561901919" target="_blank" class="btn btn-primary" style="margin-top: 1rem;">
                     <i class="fab fa-whatsapp"></i>
                     تواصل عبر واتساب
                 </a>
@@ -1655,7 +1655,7 @@
                 <h4>تواصل معنا</h4>
                 <ul>
                     <li><a href="#">+971 50 123 4567</a></li>
-                    <li><a href="#"><span class="__cf_email__" data-cfemail="335a5d555c735e525856565d1d5256">[email&#160;protected]</span></a></li>
+                    <li><a href="#"><span class="__cf_email__" data-cfemail="3058555c5c5f705d515b55555e1e5155">[email&#160;protected]</span></a></li>
                     <li><a href="#">دبي، الإمارات</a></li>
                     <li><a href="#">الرياض، السعودية</a></li>
                 </ul>
@@ -1739,7 +1739,7 @@
     </div>
 
     <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/971501234567" target="_blank" class="whatsapp-float">
+    <a href="https://wa.me/213561901919" target="_blank" class="whatsapp-float">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -1799,6 +1799,40 @@
         });
         
         // Modal Functions
+        function openModal() {
+            const modal = document.getElementById('bookingModal');
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                console.log('Modal opened successfully');
+            } else {
+                console.error('Modal element not found!');
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal on overlay click
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Close modal on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+        
+        // ========================================
+        // MODAL FUNCTIONS (Always run independently)
+        // ========================================
+        
         function openModal() {
             try {
                 const modal = document.getElementById('bookingModal');
@@ -1861,7 +1895,10 @@
             console.error('Error setting up booking buttons:', e);
         }
         
-        // Form Submission (Local storage backup)
+        // ========================================
+        // FORM SUBMISSION (Local storage backup)
+        // ========================================
+        
         function handleFormSubmit(event) {
             event.preventDefault();
             
@@ -1875,7 +1912,7 @@
             
             console.log('Form submitted:', data);
             
-            // Save to localStorage as backup
+            // ALWAYS save to localStorage as backup (this always works)
             try {
                 const submissions = JSON.parse(localStorage.getItem('makeenLeads') || '[]');
                 submissions.push(data);
@@ -1885,7 +1922,7 @@
                 console.error('Error saving to localStorage:', e);
             }
             
-            // Send to Supabase
+            // Try to send to Supabase (optional, doesn't affect form)
             sendToSupabase(data);
             
             // Show success message
@@ -1898,13 +1935,24 @@
             form.reset();
         }
         
-        // Supabase Configuration
+        // ========================================
+        // SUPABASE INTEGRATION (Optional)
+        // ========================================
+        
+        // CHANGE THESE VALUES WITH YOUR SUPABASE INFO
+        // Get them from: Supabase Dashboard > Settings > API
         const SUPABASE_CONFIG = {
             url: 'https://swbzfqajutowagxdamam.supabase.co',
             key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN3YnpmcWFqdXRvd2FneGRhbWFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjcxNzMyOTEsImV4cCI6MjA4Mjc0OTI5MX0.lJTMFYJ9zhiisKmmUeDx6Ox9yI-PUDO--PH2PAkYRwI'
         };
         
         async function sendToSupabase(data) {
+            // Skip if not configured
+            if (SUPABASE_CONFIG.url === 'YOUR_SUPABASE_URL' || SUPABASE_CONFIG.key === 'YOUR_SUPABASE_ANON_KEY') {
+                console.log('Supabase not configured. Data saved to localStorage only.');
+                return;
+            }
+            
             try {
                 const response = await fetch(
                     SUPABASE_CONFIG.url + '/rest/v1/leads',
@@ -1939,10 +1987,73 @@
             }
         }
         
-        // Make.com Integration
+        // ========================================
+        // GOOGLE SHEETS INTEGRATION (Optional)
+        // ========================================
+        
+        // CHANGE THIS VALUE WITH YOUR GOOGLE APPS SCRIPT WEB APP URL
+        // Get it from: Google Sheets > Extensions > Apps Script > Deploy > New deployment > Web app
+        const GOOGLE_SHEETS_URL = 'YOUR_GOOGLE_SCRIPT_URL_HERE';
+        
+        async function saveToGoogleSheets(data) {
+            // Skip if not configured
+            if (GOOGLE_SHEETS_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+                console.log('Google Sheets not configured. Skipping...');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('name', data.name || '');
+            formData.append('company', data.company || '');
+            formData.append('email', data.email || '');
+            formData.append('phone', data.phone || '');
+            formData.append('businessType', data.businessType || '');
+            formData.append('message', data.message || '');
+            
+            try {
+                const response = await fetch(GOOGLE_SHEETS_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                if (result.result === 'success') {
+                    console.log('Data saved to Google Sheets successfully at row:', result.row);
+                } else {
+                    console.error('Google Sheets error:', result.error);
+                }
+            } catch (error) {
+                console.error('Google Sheets connection error:', error);
+            }
+        }
+        
+        // Update sendToSupabase to also send to Google Sheets
+        const originalSendToSupabase = sendToSupabase;
+        sendToSupabase = async function(data) {
+            // Send to Supabase
+            await originalSendToSupabase(data);
+            // Send to Google Sheets
+            await saveToGoogleSheets(data);
+            // Send to Make.com
+            await saveToMake(data);
+        };
+        
+        // ========================================
+        // MAKE.COM INTEGRATION (Optional)
+        // ========================================
+        
+        // CHANGE THIS VALUE WITH YOUR MAKE.COM WEBHOOK URL
+        // Get it from: Make.com > Scenarios > Webhooks > Custom webhook > Copy URL
         const MAKE_WEBHOOK_URL = 'https://hook.eu1.make.com/ls7fnujdalg3uuiia0nj64a3irpfpalj';
         
+        // Function to send data to Make.com
         async function saveToMake(data) {
+            // Skip if not configured
+            if (MAKE_WEBHOOK_URL === 'YOUR_MAKE_WEBHOOK_URL_HERE') {
+                console.log('Make.com webhook not configured. Skipping...');
+                return;
+            }
+            
             try {
                 const response = await fetch(MAKE_WEBHOOK_URL, {
                     method: 'POST',
@@ -1974,15 +2085,11 @@
             }
         }
         
-        // Update sendToSupabase to also send to Make.com
-        const originalSendToSupabase = sendToSupabase;
-        sendToSupabase = async function(data) {
-            await originalSendToSupabase(data);
-            await saveToMake(data);
-        };
-        
         // Initialize
         console.log('Makeen Landing Page loaded successfully');
+        console.log('Supabase: ' + (SUPABASE_CONFIG.url === 'YOUR_SUPABASE_URL' ? 'Not configured' : 'Configured'));
+        console.log('Google Sheets: ' + (GOOGLE_SHEETS_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE' ? 'Not configured' : 'Configured'));
+        console.log('Make.com: ' + (MAKE_WEBHOOK_URL === 'YOUR_MAKE_WEBHOOK_URL_HERE' ? 'Not configured' : 'Configured'));
     </script>
 </body>
 </html>
