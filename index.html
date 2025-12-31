@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكين - الأتمتة الذكية للشركات | توفير 20 ساعة أسبوعياً</title>
+    <meta name="description" content="مكين تُقدم أتمتة مخصصة للشركات الصغيرة والمتوسطة في الخليج. وفر 20 ساعة أسبوعياً بدون تكلفة موظف إضافي.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0F172A;
+            --secondary: #0EA5E9;
+            --accent: #F97316;
+            --background: #F8FAFC;
+            --text: #1E293B;
+            --text-light: #64748B;
+            --white: #FFFFFF;
+            --gradient: linear-gradient(135deg, #0F172A 0%, #0EA5E9 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .nav-cta {
+            background: var(--primary);
+            color: var(--white) !important;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .nav-cta:hover {
+            background: var(--secondary) !important;
+        }
+        
+        /* Mobile Menu */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+        
+        .mobile-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            background: linear-gradient(180deg, var(--white) 0%, var(--background) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-text h1 span {
+            color: var(--secondary);
+        }
+        
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: #EA580C;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .hero-visual {
+            position: relative;
+        }
+        
+        .hero-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        
+        .hero-card-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+        
+        .hero-card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .hero-card-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .savings-display {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .saving-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--background);
+            border-radius: 16px;
+        }
+        
+        .saving-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .saving-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .automation-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .flow-step {
+            background: var(--background);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+        
+        .flow-arrow {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        /* Stats Section */
+        .stats {
+            background: var(--primary);
+            padding: 4rem 5%;
+        }
+        
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        /* Problem Section */
+        .problem {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--accent);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+        
+        .problems-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .problem-card {
+            background: var(--background);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .problem-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .problem-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(249, 115, 22, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+        
+        .problem-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .problem-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        /* Solution Section */
+        .solution {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+        
+        .solution-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .solution-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            grid-column: 1 / -1;
+        }
+        
+        .tech-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .solution-subtitle {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+        
+        .tech-note {
+            background: var(--background);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-right: 4px solid var(--secondary);
+        }
+        
+        .tech-note p {
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        
+        .tech-note strong {
+            color: var(--primary);
+        }
+        
+        .tech-note i {
+            color: var(--secondary);
+            margin-left: 8px;
+        }
+        
+        .solution-features {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        
+        .feature-text h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-text p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        .solution-visual {
+            position: relative;
+        }
+        
+        .solution-image {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.1);
+        }
+        
+        .workflow-demo {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .workflow-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--background);
+            border-radius: 12px;
+        }
+        
+        .workflow-check {
+            width: 30px;
+            height: 30px;
+            background: #10B981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 0.9rem;
+        }
+        
+        .workflow-text {
+            flex: 1;
+            font-weight: 500;
+            color: var(--primary);
+        }
+        
+        .workflow-badge {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+        
+        .pricing-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            align-items: start;
+        }
+        
+        .pricing-card {
+            background: var(--background);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+        
+        .pricing-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .pricing-card.popular {
+            background: var(--primary);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .pricing-card.popular .pricing-header {
+            border-bottom-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .pricing-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pricing-card.popular .pricing-name {
+            color: var(--white);
+        }
+        
+        .pricing-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pricing-card.popular .pricing-desc {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .pricing-card.popular .pricing-price {
+            color: var(--secondary);
+        }
+        
+        .pricing-duration {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .pricing-card.popular .pricing-duration {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        
+        .pricing-card.popular .pricing-features li {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .pricing-features li i {
+            color: #10B981;
+            font-size: 1rem;
+        }
+        
+        .pricing-btn {
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 6rem 5%;
+            background: var(--background);
+        }
+        
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(15, 23, 42, 0.05);
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .testimonial-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .testimonial-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .testimonial-text {
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 6rem 5%;
+            background: var(--gradient);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+        
+        .cta .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+            font-size: 1.2rem;
+            padding: 1.25rem 2.5rem;
+        }
+        
+        .cta .btn-primary:hover {
+            background: var(--background);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-brand .logo-text {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+        }
+        
+        .footer-links h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hero-visual {
+                order: -1;
+            }
+            
+            .problems-grid,
+            .pricing-grid,
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .pricing-card.popular {
+                transform: none;
+            }
+            
+            .solution-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: flex;
+            }
+            
+            .hero {
+                padding: 6rem 5% 3rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .savings-display {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .problems-grid,
+            .pricing-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 1.75rem;
+            }
+            
+            .btn {
+                padding: 0.875rem 1.5rem;
+                font-size: 1rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            width: 40px;
+            height: 40px;
+            background: var(--background);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text);
+            transition: 0.3s;
+        }
+        
+        .modal-close:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .modal-header p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+            background: var(--white);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        .form-group input::placeholder {
+            color: #94A3B8;
+        }
+        
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+        
+        .form-submit:hover {
+            background: #EA580C;
+            transform: translateY(-2px);
+        }
+        
+        .form-success {
+            text-align: center;
+            padding: 2rem 0;
+            display: none;
+        }
+        
+        .form-success.active {
+            display: block;
+        }
+        
+        .form-success i {
+            font-size: 4rem;
+            color: #10B981;
+            margin-bottom: 1rem;
+        }
+        
+        .form-success h4 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-success p {
+            color: var(--text-light);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <svg class="logo-icon" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#0F172A"/>
+                        <stop offset="100%" style="stop-color:#0EA5E9"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="256" cy="256" r="240" fill="#F8FAFC"/>
+                <g transform="translate(106, 106) scale(0.6)" fill="none" stroke="url(#logoGrad)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 150 50 L 250 50 A 50 50 0 0 1 300 100 L 300 250 A 50 50 0 0 1 250 300 L 150 300"/>
+                    <path d="M 200 120 L 200 230" stroke="#F97316" stroke-width="24"/>
+                    <circle cx="200" cy="120" r="20" fill="#0EA5E9" stroke="none"/>
+                </g>
+            </svg>
+            <span class="logo-text">مكين</span>
+        </a>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#problem">المشكلات</a></li>
+            <li><a href="#solution">الحل</a></li>
+            <li><a href="#pricing">الباقات</a></li>
+            <li><a href="#testimonials">الآراء</a></li>
+            <li><a href="#contact">اتصل بنا</a></li>
+            <li><a href="#booking" class="nav-cta">احجز استشارة</a></li>
+        </ul>
+        
+        <div class="mobile-toggle" id="mobileToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>وفر <span>20 ساعة</span> أسبوعياً لفريقك</h1>
+                <p>نحول العمليات المتكررة إلى أنظمة تلقائية تعمل نيابةً عنك. أتمتة مخصصة 100% لعملك، بدون تعقيد أو تكلفة موظف إضافي.</p>
+                <div class="hero-buttons">
+                    <a href="#booking" class="btn btn-primary">
+                        <i class="fas fa-calendar-check"></i>
+                        احجز استشارة مجانية
+                    </a>
+                    <a href="#solution" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        اعرف المزيد
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <div class="hero-card-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div>
+                            <div class="hero-card-title">توفير الوقت الشهري</div>
+                            <div class="hero-card-subtitle">نتيجة الأتمتة للعملاء</div>
+                        </div>
+                    </div>
+                    
+                    <div class="savings-display">
+                        <div class="saving-item">
+                            <div class="saving-number">+80</div>
+                            <div class="saving-label">ساعة موفرة</div>
+                        </div>
+                        <div class="saving-item">
+                            <div class="saving-number">×3</div>
+                            <div class="saving-label">زيادة الإنتاجية</div>
+                        </div>
+                        <div class="saving-item">
+                            <div class="saving-number">0%</div>
+                            <div class="saving-label">أخطاء بشرية</div>
+                        </div>
+                    </div>
+                    
+                    <div class="automation-flow">
+                        <span class="flow-step">طلب جديد</span>
+                        <i class="fas fa-long-arrow-alt-left flow-arrow"></i>
+                        <span class="flow-step">فاتورة تلقائية</span>
+                        <i class="fas fa-long-arrow-alt-left flow-arrow"></i>
+                        <span class="flow-step">تحديث المخزون</span>
+                        <i class="fas fa-long-arrow-alt-left flow-arrow"></i>
+                        <span class="flow-step">إشعار العميل</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">+50</div>
+                <div class="stat-label">شركة وثقت بنا</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">ساعة تم توفيرها</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">99%</div>
+                <div class="stat-label">رضا العملاء</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">3 أشهر</div>
+                <div class="stat-label">ضمان الدعم</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem" id="problem">
+        <div class="section-header">
+            <span class="section-tag">المشكلات الشائعة</span>
+            <h2 class="section-title">هل تكتشف أن وقتك يختفي في تفاصيل لا تنتهي؟</h2>
+            <p class="section-desc">نحن نفهم التحديات التي تواجهها الشركات الصغيرة والمتوسطة في الخليج</p>
+        </div>
+        
+        <div class="problems-grid">
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>ضياع الوقت في المهام الروتينية</h3>
+                <p>يقضي فريقك ساعات طويلة يومياً في الرد على نفس الأسئلة، وإدخال البيانات يدوياً، ومتابعة العمليات المتكررة التي يمكن أتمتتها بالكامل.</p>
+            </div>
+            
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>تأخر الرد على العملاء</h3>
+                <p>الرسائل تتراكم والردود تتأخر. كل تأخير يعني عميل محتمل يفقد صبره ويتوجه لمنافسك. الرد السريع ليس ترفاً بل ضرورة.</p>
+            </div>
+            
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <h3>فوضى في إدارة البيانات</h3>
+                <p>المعلومات موزعة بين واتساب وإيميل وملفات إكسل. لا تستطيع الوصول للبيانات التي تحتاجها بسرعة، والقرارات تُتخذ بدون رؤية كاملة.</p>
+            </div>
+            
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3>تكرار العمليات يدوياً</h3>
+                <p>نفس البيانات تُدخل في أنظمة متعددة، ونفس الرسائل تُرسل لمئات العملاء. هذا التكرار ليس فقط مضيعة للوقت بل مصدر للأخطاء.</p>
+            </div>
+            
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>غياب الرؤية الكاملة</h3>
+                <p>لا تعرف بالضبط كم طلب وصل اليوم، كم فاتورة لم تُدفع، أو كم عميل محتمل لم يُتابع. الغموض يُعيق اتخاذ القرارات الصحيحة.</p>
+            </div>
+            
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>العمل لساعات طويلة</h3>
+                <p>صاحب العمل يعمل 60+ ساعة أسبوعياً لأن لا أحد غيره يعرف كيف يدير التفاصيل. هذا ليس نجاحاً بل إرهاق مُقنّع.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution" id="solution">
+        <div class="section-header">
+            <span class="tech-badge">
+                <i class="fas fa-robot"></i>
+                مدعوم بأحدث التقنيات
+            </span>
+            <h2 class="section-title">الحل: أتمتة ذكية تُركز على نتائجك</h2>
+            <p class="section-desc">لا نقدم حلولاً جاهزة. نبني نظاماً مخصصاً يناسب طبيعة عملك بالضبط، باستخدام الذكاء الاصطناعي والأتمتة كأدوات لتحقيق هدفك.</p>
+            <p class="solution-subtitle">لأن النتيجة هي ما يهمك، وليس التقنية المستخدمة.</p>
+        </div>
+        
+        <div class="solution-content">
+            <div class="solution-features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>أتمتة مخصصة بالكامل</h4>
+                        <p>نحلّل عملياتك ونبني نظاماً يتناسب مع احتياجاتك المحددة، وليس حلاً عاماً لا يناسب أحداً.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>ربط جميع أنظمتك</h4>
+                        <p>نوصل واتساب مع إيميل، ونربط نموذج الموقع مع CRM، ونجعل جميع أنظمتك تتواصل معاً.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>تدريب فريقك</h4>
+                        <p>لا نتركك وحدك. ندرب فريقك على استخدام النظام ونوفر لك فيديوهات ووثائق واضحة.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>دعم مستمر 3 أشهر</h4>
+                        <p>نحن معك بعد الإطلاق. تحديثات مجانية، إصلاحات سريعة، وتحسينات مستمرة.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="solution-visual">
+                <div class="solution-image">
+                    <h4 style="text-align: center; margin-bottom: 1.5rem; color: var(--primary); font-size: 1.2rem;">مثال على نظام متكامل</h4>
+                    <div class="workflow-demo">
+                        <div class="workflow-item">
+                            <div class="workflow-check">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="workflow-text">استلام طلب جديد من الموقع</span>
+                            <span class="workflow-badge">تلقائي</span>
+                        </div>
+                        <div class="workflow-item">
+                            <div class="workflow-check">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="workflow-text">إرسال فاتورة عبر واتساب</span>
+                            <span class="workflow-badge">تلقائي</span>
+                        </div>
+                        <div class="workflow-item">
+                            <div class="workflow-check">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="workflow-text">تحديث ملف العميل</span>
+                            <span class="workflow-badge">تلقائي</span>
+                        </div>
+                        <div class="workflow-item">
+                            <div class="workflow-check">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="workflow-text">إشعار الفريق الداخلي</span>
+                            <span class="workflow-badge">تلقائي</span>
+                        </div>
+                        <div class="workflow-item">
+                            <div class="workflow-check">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="workflow-text">متابعة الدفع تلقائياً</span>
+                            <span class="workflow-badge">تلقائي</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Technology Note -->
+                <div class="tech-note">
+                    <p><i class="fas fa-lightbulb"></i> <strong>كيف نعمل:</strong> نستخدم الذكاء الاصطناعي والأتمتة كأدوات لتحقيق هدفك الأساسي - توفير عشرين ساعة أسبوعياً. لأننا نؤمن بأن التقنية يجب أن تخدم عملك، وليس العكس.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="section-header">
+            <span class="section-tag">الباقات</span>
+            <h2 class="section-title">اختر الباقة المناسبة لاحتياجاتك</h2>
+            <p class="section-desc">جميع الباقات تشمل تدريب الفريق و3 أشهر دعم مجاني</p>
+        </div>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <div class="pricing-name">البداية</div>
+                    <div class="pricing-desc">لأتمتة عملية واحدة</div>
+                    <div class="pricing-price">500</div>
+                    <div class="pricing-duration">دولار | لمرة واحدة</div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> أتمتة عملية واحدة</li>
+                    <li><i class="fas fa-check"></i> إعداد وتكوين النظام</li>
+                    <li><i class="fas fa-check"></i> تدريب الفريق (جلسة واحدة)</li>
+                    <li><i class="fas fa-check"></i> شهر واحد دعم مجاني</li>
+                    <li><i class="fas fa-check"></i> توثيق كامل للنظام</li>
+                </ul>
+                <a href="#booking" class="btn btn-secondary pricing-btn">ابدأ الآن</a>
+            </div>
+            
+            <div class="pricing-card popular">
+                <div class="popular-badge">الأكثر طلباً</div>
+                <div class="pricing-header">
+                    <div class="pricing-name">النمو</div>
+                    <div class="pricing-desc">لأتمتة 3 عمليات متكاملة</div>
+                    <div class="pricing-price">1500</div>
+                    <div class="pricing-duration">دولار | لمرة واحدة</div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> أتمتة 3 عمليات</li>
+                    <li><i class="fas fa-check"></i> ربط الأنظمة معاً</li>
+                    <li><i class="fas fa-check"></i> لوحة متابعة مركزية</li>
+                    <li><i class="fas fa-check"></i> تدريب الفريق الكامل</li>
+                    <li><i class="fas fa-check"></i> 3 أشهر دعم مجاني</li>
+                    <li><i class="fas fa-check"></i> تقارير أسبوعية آلية</li>
+                </ul>
+                <a href="#booking" class="btn pricing-btn" style="background: var(--white); color: var(--primary);">ابدأ الآن</a>
+            </div>
+            
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <div class="pricing-name">التحول الكامل</div>
+                    <div class="pricing-desc">إعادة تصميم العمليات</div>
+                    <div class="pricing-price">سعر مخصص</div>
+                    <div class="pricing-duration">دولار | لمرة واحدة</div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> أتمتة جميع العمليات</li>
+                    <li><i class="fas fa-check"></i> نظام CRM مخصص</li>
+                    <li><i class="fas fa-check"></i> تكامل متقدم</li>
+                    <li><i class="fas fa-check"></i> 6 أشهر دعم مجاني</li>
+                    <li><i class="fas fa-check"></i> تدريب مستمر</li>
+                    <li><i class="fas fa-check"></i> تحديثات سنوية</li>
+                </ul>
+                <a href="#booking" class="btn btn-secondary pricing-btn">تواصل معنا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <span class="section-tag">آراء العملاء</span>
+            <h2 class="section-title">ماذا يقول عملاؤنا</h2>
+            <p class="section-desc">تجارب حقيقية من شركات الخليج</p>
+        </div>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">أ.م</div>
+                    <div class="testimonial-info">
+                        <h4>أحمد محمد</h4>
+                        <p>مدير شركة عقارات</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">"قبل الأتمتة، كنت أقضي 4 ساعات يومياً في الرد على استفسارات العقارات. الآن النظام يرد تلقائياً ويحجز المواعيد. صرفت موظف كان بدخله 3000 درهم شهرياً."</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">س.ع</div>
+                    <div class="testimonial-info">
+                        <h4>سارة العتيبي</h4>
+                        <p>صاحبة متجر إلكتروني</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">"فقدت طلبات كتير لأني ما كنت أتابع الجميع. مكين ربطوا الموقع بالواتساب وCRM. الآن كل طلب يُسجل ويُتابع تلقائي. المبيعات زادت 40% في شهرين."</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">خ.ح</div>
+                    <div class="testimonial-info">
+                        <h4>خالد حسن</h4>
+                        <p>مدير شركة استشارات</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">"فريق مكين فهموا احتياجاتنا من أول meeting. ما فرضوا علينا نظام جاهز، بنوا نظام يناسب طريقة عملنا. الدعم ممتاز والاستجابة سريعة."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="booking">
+        <div class="cta-content">
+            <h2>جاهز لتوفير 20 ساعة أسبوعياً؟</h2>
+            <p>احجز استشارة مجانية (30 دقيقة) لتحليل عملياتك واقتراح الحل المناسب</p>
+            <div style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 2rem; margin-top: 2rem;">
+                <p style="color: rgba(255,255,255,0.9); margin-bottom: 1rem;">📅 احجز موعدك الآن</p>
+                <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">للمتابعة، تواصل معنا مباشرة عبر الواتساب:</p>
+                <a href="https://wa.me/971501234567" target="_blank" class="btn btn-primary" style="margin-top: 1rem;">
+                    <i class="fab fa-whatsapp"></i>
+                    تواصل عبر واتساب
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-text">مكين | Makeen</div>
+                <p>شريكك في تحويل الأعمال إلى أنظمة ذكية. نقدم أتمتة مخصصة للشركات الصغيرة والمتوسطة في الخليج.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>الخدمات</h4>
+                <ul>
+                    <li><a href="#">أتمتة التواجد الرقمي</a></li>
+                    <li><a href="#">أتمتة المبيعات</a></li>
+                    <li><a href="#">أتمتة العمليات الداخلية</a></li>
+                    <li><a href="#">أنظمة CRM مخصصة</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>الشركة</h4>
+                <ul>
+                    <li><a href="#">من نحن</a></li>
+                    <li><a href="#">أعمالنا</a></li>
+                    <li><a href="#">المدونة</a></li>
+                    <li><a href="#">الوظائف</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="#">+971 50 123 4567</a></li>
+                    <li><a href="#"><span class="__cf_email__" data-cfemail="335a5d555c735e525856565d1d5256">[email&#160;protected]</span></a></li>
+                    <li><a href="#">دبي، الإمارات</a></li>
+                    <li><a href="#">الرياض، السعودية</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2024 مكين للأتمتة. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Form for Free Consultation -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div id="modalFormContent">
+                <div class="modal-header">
+                    <h3>احجز استشارتك المجانية</h3>
+                    <p>30 دقيقة لتحليل احتياجاتك واقتراح الحل المناسب</p>
+                </div>
+                
+                <form id="consultationForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل *</label>
+                            <input type="text" id="name" name="name" placeholder="أدخل اسمك" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">اسم الشركة *</label>
+                            <input type="text" id="company" name="company" placeholder="أدخل اسم شركتك" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني *</label>
+                            <input type="email" id="email" name="email" placeholder="name@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+971 50 123 4567" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="businessType">طبيعة العمل</label>
+                        <select id="businessType" name="businessType">
+                            <option value="">اختر نوع النشاط</option>
+                            <option value="retail">تجارة التجزئة</option>
+                            <option value="realestate">إدارة عقارات</option>
+                            <option value="consulting">استشارات</option>
+                            <option value="ecommerce">تجارة إلكترونية</option>
+                            <option value="services">خدمات عامة</option>
+                            <option value="healthcare">صحة وعلاج</option>
+                            <option value="education">تعليم وتدريب</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">كيف يمكننا مساعدتك؟</label>
+                        <input type="text" id="message" name="message" placeholder="اشرح بإيجاز احتياجات الأتمتة لديك">
+                    </div>
+                    
+                    <button type="submit" class="form-submit">
+                        <i class="fas fa-paper-plane"></i>
+                        إرسال الطلب
+                    </button>
+                </form>
+            </div>
+            
+            <div class="form-success" id="formSuccess">
+                <i class="fas fa-check-circle"></i>
+                <h4>تم استلام طلبك بنجاح!</h4>
+                <p>سنتواصل معك خلال 24 ساعة لحجز موعد الاستشارة.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/971501234567" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Smooth Scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
+            }
+        });
+        
+        // Animation on scroll (simple fade-in)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.problem-card, .pricing-card, .testimonial-card, .feature-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+        
+        // Modal Functions
+        function openModal() {
+            try {
+                const modal = document.getElementById('bookingModal');
+                if (modal) {
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    console.log('Modal opened successfully');
+                } else {
+                    console.error('Modal element not found!');
+                }
+            } catch (e) {
+                console.error('Error opening modal:', e);
+            }
+        }
+        
+        function closeModal() {
+            try {
+                const modal = document.getElementById('bookingModal');
+                if (modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            } catch (e) {
+                console.error('Error closing modal:', e);
+            }
+        }
+        
+        // Close modal on overlay click
+        try {
+            const modalEl = document.getElementById('bookingModal');
+            if (modalEl) {
+                modalEl.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModal();
+                    }
+                });
+            }
+        } catch (e) {
+            console.error('Error adding overlay click handler:', e);
+        }
+        
+        // Close modal on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+        
+        // Open modal on booking button clicks
+        try {
+            const buttons = document.querySelectorAll('a[href="#booking"]');
+            buttons.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Opening booking modal...');
+                    openModal();
+                });
+            });
+        } catch (e) {
+            console.error('Error setting up booking buttons:', e);
+        }
+        
+        // Form Submission (Local storage backup)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Add timestamp
+            data.submissionDate = new Date().toISOString();
+            data.source = 'makeen-landing-page';
+            
+            console.log('Form submitted:', data);
+            
+            // Save to localStorage as backup
+            try {
+                const submissions = JSON.parse(localStorage.getItem('makeenLeads') || '[]');
+                submissions.push(data);
+                localStorage.setItem('makeenLeads', JSON.stringify(submissions));
+                console.log('Data saved to localStorage successfully');
+            } catch (e) {
+                console.error('Error saving to localStorage:', e);
+            }
+            
+            // Send to Supabase
+            sendToSupabase(data);
+            
+            // Show success message
+            const formContent = document.getElementById('modalFormContent');
+            const successMsg = document.getElementById('formSuccess');
+            if (formContent) formContent.style.display = 'none';
+            if (successMsg) successMsg.classList.add('active');
+            
+            // Reset form
+            form.reset();
+        }
+        
+        // Supabase Configuration
+        const SUPABASE_CONFIG = {
+            url: 'https://swbzfqajutowagxdamam.supabase.co',
+            key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN3YnpmcWFqdXRvd2FneGRhbWFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjcxNzMyOTEsImV4cCI6MjA4Mjc0OTI5MX0.lJTMFYJ9zhiisKmmUeDx6Ox9yI-PUDO--PH2PAkYRwI'
+        };
+        
+        async function sendToSupabase(data) {
+            try {
+                const response = await fetch(
+                    SUPABASE_CONFIG.url + '/rest/v1/leads',
+                    {
+                        method: 'POST',
+                        headers: {
+                            apikey: SUPABASE_CONFIG.key,
+                            Authorization: 'Bearer ' + SUPABASE_CONFIG.key,
+                            'Content-Type': 'application/json',
+                            Prefer: 'return=minimal'
+                        },
+                        body: JSON.stringify({
+                            name: data.name,
+                            company: data.company,
+                            email: data.email,
+                            phone: data.phone,
+                            business_type: data.businessType,
+                            message: data.message,
+                            source: 'landing_page',
+                            created_at: new Date().toISOString()
+                        })
+                    }
+                );
+                
+                if (response.ok) {
+                    console.log('Data saved to Supabase successfully');
+                } else {
+                    console.error('Supabase error:', response.statusText);
+                }
+            } catch (error) {
+                console.error('Supabase connection error:', error);
+            }
+        }
+        
+        // Make.com Integration
+        const MAKE_WEBHOOK_URL = 'https://hook.eu1.make.com/ls7fnujdalg3uuiia0nj64a3irpfpalj';
+        
+        async function saveToMake(data) {
+            try {
+                const response = await fetch(MAKE_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: data.name || '',
+                        company: data.company || '',
+                        email: data.email || '',
+                        phone: data.phone || '',
+                        businessType: data.businessType || '',
+                        message: data.message || '',
+                        submittedAt: new Date().toISOString(),
+                        source: 'makeen-landing-page'
+                    })
+                });
+                
+                if (response.ok) {
+                    console.log('Data sent to Make.com successfully');
+                    return true;
+                } else {
+                    console.error('Make.com error:', response.statusText);
+                    return false;
+                }
+            } catch (error) {
+                console.error('Make.com connection error:', error);
+                return false;
+            }
+        }
+        
+        // Update sendToSupabase to also send to Make.com
+        const originalSendToSupabase = sendToSupabase;
+        sendToSupabase = async function(data) {
+            await originalSendToSupabase(data);
+            await saveToMake(data);
+        };
+        
+        // Initialize
+        console.log('Makeen Landing Page loaded successfully');
+    </script>
+</body>
+</html>
